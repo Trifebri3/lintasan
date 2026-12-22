@@ -230,86 +230,67 @@
     <!-- ================= FOOTER ================= -->
     @include('public.layout.footer')
 
-    <!-- ================= ACCESSIBILITY FLOAT PANEL ================= -->
-    <div id="accessibility-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
-        <!-- Expanded controls -->
-        <div id="accessibility-panel" class="hidden bg-white border border-gray-200 rounded-xl shadow-2xl p-4 w-48 text-xs font-semibold text-gray-700 flex flex-col gap-3 transition-all duration-200">
-            <div>
-                <span class="block mb-2 text-gray-400 uppercase tracking-wider text-[9px]">{{ db_trans('accessibility_options', 'Aksesibilitas', 'Accessibility Options') }}</span>
-                <hr class="border-gray-100">
-            </div>
-            <!-- High Contrast Toggle -->
-            <button id="contrast-toggle" class="w-full flex items-center justify-between border border-gray-200 hover:border-brand-green px-3 py-2 rounded-lg transition" aria-label="Toggle High Contrast">
-                <span>{{ db_trans('high_contrast', 'Kontras Tinggi', 'High Contrast') }}</span>
-                <i class="fas fa-circle-half-stroke text-brand-green text-sm"></i>
-            </button>
-            <!-- Text Resizing -->
-            <div class="flex items-center justify-between border border-gray-200 px-3 py-2 rounded-lg">
-                <span>{{ db_trans('text_size', 'Ukuran Teks', 'Text Size') }}</span>
-                <div class="flex items-center gap-2 font-extrabold text-xs">
-                    <button id="text-size-sm" class="hover:text-brand-green transition text-[10px]" title="Small text">A-</button>
-                    <button id="text-size-md" class="hover:text-brand-green transition text-xs text-brand-green" title="Normal text">A</button>
-                    <button id="text-size-lg" class="hover:text-brand-green transition text-sm" title="Large text">A+</button>
-                </div>
-            </div>
-        </div>
-        <!-- Trigger button -->
-        <button id="accessibility-btn" aria-expanded="false" aria-label="Accessibility Menu" class="w-12 h-12 rounded-full bg-brand-green hover:bg-brand-darkgreen text-white flex items-center justify-center shadow-lg transition text-lg">
-            <i class="fas fa-universal-access"></i>
+    <!-- ================= FLOATING QRIS WIDGET ================= -->
+    <div id="qris-float-widget" class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-2">
+        <button type="button" onclick="openQrisModal()" aria-label="Buka QRIS Donasi Yayasan LINTASAN" title="Scan QRIS Yayasan LINTASAN" class="group relative bg-white p-1.5 rounded-2xl shadow-xl border-2 border-brand-green/80 hover:border-brand-green hover:scale-105 transition-all duration-200 flex flex-col items-center">
+            <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-12 h-12 sm:w-14 sm:h-14 object-contain rounded-lg">
+            <span class="mt-1 px-2 py-0.5 rounded-full bg-brand-green text-white text-[9px] font-extrabold tracking-wider uppercase leading-none">QRIS</span>
         </button>
     </div>
 
-    <!-- Accessibility Widget Script -->
+    <!-- ================= QRIS MODAL ================= -->
+    <div id="qris-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="qris-modal-title" onclick="if(event.target === this) closeQrisModal()">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center relative">
+            <button type="button" onclick="closeQrisModal()" aria-label="Tutup modal QRIS" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition">
+                <i class="fas fa-xmark text-sm"></i>
+            </button>
+
+            <span class="inline-block px-3 py-1 rounded-full bg-green-50 text-brand-green text-[10px] font-extrabold uppercase tracking-wider mb-2">
+                {{ db_trans('qris_badge', 'Donasi Cepat via QRIS', 'Quick Donation via QRIS') }}
+            </span>
+            <h3 id="qris-modal-title" class="text-lg font-extrabold text-gray-900 mb-1">
+                QRIS Yayasan LINTASAN
+            </h3>
+            <p class="text-xs text-gray-500 mb-4">
+                {{ db_trans('qris_desc', 'Scan kode QR di bawah ini menggunakan aplikasi e-wallet atau mobile banking Anda.', 'Scan the QR code below using your e-wallet or mobile banking app.') }}
+            </p>
+
+            <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 inline-block mb-4">
+                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-60 h-60 sm:w-64 sm:h-64 object-contain mx-auto rounded-lg">
+            </div>
+
+            <div class="flex items-center justify-center gap-2.5">
+                <a href="/images/qris-lintasan.jpg" download="QRIS-Yayasan-LINTASAN.jpg" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-brand-green hover:bg-brand-darkgreen text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-sm transition">
+                    <i class="fas fa-download"></i>
+                    <span>{{ db_trans('qris_download', 'Unduh QRIS', 'Download QRIS') }}</span>
+                </a>
+                <button type="button" onclick="closeQrisModal()" class="px-4 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-600 text-xs font-bold transition">
+                    {{ db_trans('btn_close', 'Tutup', 'Close') }}
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QRIS Modal & Service Worker Script -->
     <script>
-        const accBtn = document.getElementById('accessibility-btn');
-        const accPanel = document.getElementById('accessibility-panel');
-        const contrastTog = document.getElementById('contrast-toggle');
-        const sizeSm = document.getElementById('text-size-sm');
-        const sizeMd = document.getElementById('text-size-md');
-        const sizeLg = document.getElementById('text-size-lg');
-
-        // Toggle panel display
-        accBtn.addEventListener('click', () => {
-            const isVisible = accPanel.classList.contains('hidden');
-            if (isVisible) {
-                accPanel.classList.remove('hidden');
-                accBtn.setAttribute('aria-expanded', 'true');
-            } else {
-                accPanel.classList.add('hidden');
-                accBtn.setAttribute('aria-expanded', 'false');
-            }
-        });
-
-        // Contrast Mode
-        contrastTog.addEventListener('click', () => {
-            document.body.classList.toggle('high-contrast');
-            const isHighContrast = document.body.classList.contains('high-contrast');
-            localStorage.setItem('high-contrast', isHighContrast);
-        });
-
-        // Check local storage for contrast setting
-        if (localStorage.getItem('high-contrast') === 'true') {
-            document.body.classList.add('high-contrast');
+        function openQrisModal() {
+            const modal = document.getElementById('qris-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
         }
 
-        // Sizing logic
-        sizeSm.addEventListener('click', () => {
-            document.documentElement.style.fontSize = '87.5%'; // 14px base
-            sizeSm.classList.add('text-brand-green');
-            sizeMd.classList.remove('text-brand-green');
-            sizeLg.classList.remove('text-brand-green');
-        });
-        sizeMd.addEventListener('click', () => {
-            document.documentElement.style.fontSize = '100%'; // 16px base
-            sizeSm.classList.remove('text-brand-green');
-            sizeMd.classList.add('text-brand-green');
-            sizeLg.classList.remove('text-brand-green');
-        });
-        sizeLg.addEventListener('click', () => {
-            document.documentElement.style.fontSize = '112.5%'; // 18px base
-            sizeSm.classList.remove('text-brand-green');
-            sizeMd.classList.remove('text-brand-green');
-            sizeLg.classList.add('text-brand-green');
+        function closeQrisModal() {
+            const modal = document.getElementById('qris-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeQrisModal();
         });
 
         // Register Service Worker for PWA

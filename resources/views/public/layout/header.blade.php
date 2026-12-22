@@ -84,6 +84,12 @@
                     <a href="/lang/en" class="{{ session('locale') == 'en' ? 'text-brand-green font-extrabold' : 'text-gray-400 hover:text-brand-green' }} transition">EN</a>
                 </div>
 
+                <!-- QRIS Button (Header Top) -->
+                <button type="button" onclick="openQrisModal()" title="Scan QRIS Yayasan LINTASAN" aria-label="Scan QRIS Yayasan LINTASAN" class="flex items-center gap-1.5 bg-white border border-gray-200 hover:border-brand-green px-2 py-1 rounded-xl shadow-sm transition group">
+                    <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-7 h-7 object-contain rounded">
+                    <span class="hidden lg:inline-block text-[10px] font-extrabold text-gray-700 group-hover:text-brand-green tracking-wide uppercase pr-1">QRIS</span>
+                </button>
+
                 <a href="{{ route('public.donasi') }}" class="hidden sm:inline-block bg-brand-orange text-white px-5 py-2.5 rounded-full text-xs font-bold hover:bg-orange-600 shadow-sm transition">
                     {{ db_trans('btn_donate', 'Donasi', 'Donate') }}
                 </a>
@@ -201,6 +207,12 @@
                 <i class="fas fa-user-plus mr-1"></i> {{ db_trans('btn_join_us', 'Relawan', 'Join Us') }}
             </a>
         </div>
+
+        <!-- Mobile QRIS Card -->
+        <button type="button" onclick="openQrisModal()" class="mt-2 w-full flex items-center justify-center gap-2.5 bg-gray-50 hover:bg-green-50 border border-gray-200 hover:border-brand-green py-2 px-3 rounded-lg transition">
+            <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-8 h-8 object-contain rounded bg-white p-0.5 border border-gray-200">
+            <span class="text-xs font-bold text-gray-700">{{ db_trans('qris_scan_btn', 'Scan QRIS Donasi Lintasan', 'Scan Lintasan Donation QRIS') }}</span>
+        </button>
     </div>
 </nav>
 

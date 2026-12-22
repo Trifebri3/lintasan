@@ -1,5 +1,5 @@
 <footer id="footer" class="bg-[#0b111e] text-gray-400 pt-16 pb-8 border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
         <!-- Column 1: Brand Info -->
         <div>
             <div class="flex items-center gap-2 mb-4">
@@ -103,6 +103,19 @@
                     <span>{!! db_trans('footer_email', 'official@lintasan.or.id', 'official@lintasan.or.id') !!}</span>
                 </li>
             </ul>
+        </div>
+
+        <!-- Column 5: QRIS Donasi -->
+        <div>
+            <h4 class="text-white font-bold text-sm mb-4">
+                {{ db_trans('footer_qris_title', 'QRIS Donasi', 'QRIS Donation') }}
+            </h4>
+            <button type="button" onclick="openQrisModal()" class="group bg-white p-2.5 rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition inline-block text-left" title="Klik untuk memperbesar QRIS">
+                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-32 h-32 object-contain rounded-lg">
+            </button>
+            <p class="text-[11px] text-gray-400 mt-2.5 leading-relaxed">
+                {{ db_trans('footer_qris_desc', 'Scan QRIS untuk mendukung program Yayasan LINTASAN. Klik gambar untuk memperbesar.', 'Scan QRIS to support Yayasan LINTASAN programs. Click image to enlarge.') }}
+            </p>
         </div>
     </div>
     
