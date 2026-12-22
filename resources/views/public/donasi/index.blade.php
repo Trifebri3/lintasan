@@ -59,6 +59,34 @@
                             <span class="text-sm font-extrabold text-gray-800 uppercase block leading-snug">YAYASAN LINTAS SENYUM ANAK NEGERI</span>
                         </div>
                     </div>
+
+                    <!-- QRIS Box -->
+                    <div class="mt-5 bg-white border border-brand-green/25 rounded-xl p-5 shadow-2xs">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[10px] font-bold text-brand-green uppercase tracking-wider">{{ db_trans('donation_qris_label', 'Donasi via QRIS', 'Donate via QRIS') }}</span>
+                            <span class="text-[10px] font-extrabold text-brand-orange uppercase">QRIS</span>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <button type="button" onclick="openQrisModal()" class="bg-gray-50 p-2 rounded-xl border border-gray-200 hover:border-brand-green transition shrink-0" title="Klik untuk memperbesar QRIS">
+                                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan Lintas Senyum Ana" class="w-28 h-28 object-contain rounded-lg">
+                            </button>
+                            <div class="text-center sm:text-left flex-1">
+                                <span class="block text-[10px] text-gray-400 font-bold uppercase mb-0.5">{{ db_trans('qris_account_name_label', 'Atas Nama', 'Account Name') }}</span>
+                                <span class="text-sm font-extrabold text-gray-800 uppercase block leading-snug mb-1.5">YAYASAN LINTAS SENYUM ANA</span>
+                                <p class="text-[11px] text-gray-500 leading-relaxed mb-3">
+                                    {{ db_trans('donation_qris_desc', 'Scan QRIS menggunakan e-wallet atau mobile banking Anda.', 'Scan QRIS using your e-wallet or mobile banking app.') }}
+                                </p>
+                                <div class="flex items-center justify-center sm:justify-start gap-2">
+                                    <button type="button" onclick="openQrisModal()" class="bg-brand-green hover:bg-brand-darkgreen text-white text-[10px] font-bold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1">
+                                        <i class="fas fa-expand"></i> <span>{{ db_trans('qris_enlarge', 'Perbesar', 'Enlarge') }}</span>
+                                    </button>
+                                    <a href="/images/qris-lintasan.jpg" download="QRIS-Yayasan-Lintas-Senyum-Ana.jpg" class="bg-white border border-gray-200 hover:border-brand-green text-gray-700 hover:text-brand-green text-[10px] font-bold px-3 py-1.5 rounded-lg transition inline-flex items-center gap-1">
+                                        <i class="fas fa-download"></i> <span>{{ db_trans('qris_download', 'Unduh', 'Download') }}</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="text-[10px] text-gray-400 mt-6 leading-relaxed flex items-start gap-2 bg-gray-50 p-3 rounded-lg">

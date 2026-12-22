@@ -111,9 +111,12 @@
                 {{ db_trans('footer_qris_title', 'QRIS Donasi', 'QRIS Donation') }}
             </h4>
             <button type="button" onclick="openQrisModal()" class="group bg-white p-2.5 rounded-xl shadow-md hover:shadow-lg hover:scale-[1.02] transition inline-block text-left" title="Klik untuk memperbesar QRIS">
-                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-32 h-32 object-contain rounded-lg">
+                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan Lintas Senyum Ana" class="w-32 h-32 object-contain rounded-lg">
             </button>
-            <p class="text-[11px] text-gray-400 mt-2.5 leading-relaxed">
+            <p class="text-[11px] font-bold text-white uppercase tracking-wide mt-2.5">
+                a.n. YAYASAN LINTAS SENYUM ANA
+            </p>
+            <p class="text-[11px] text-gray-400 mt-1 leading-relaxed">
                 {{ db_trans('footer_qris_desc', 'Scan QRIS untuk mendukung program Yayasan LINTASAN. Klik gambar untuk memperbesar.', 'Scan QRIS to support Yayasan LINTASAN programs. Click image to enlarge.') }}
             </p>
         </div>

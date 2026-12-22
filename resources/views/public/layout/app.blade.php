@@ -248,19 +248,22 @@
             <span class="inline-block px-3 py-1 rounded-full bg-green-50 text-brand-green text-[10px] font-extrabold uppercase tracking-wider mb-2">
                 {{ db_trans('qris_badge', 'Donasi Cepat via QRIS', 'Quick Donation via QRIS') }}
             </span>
-            <h3 id="qris-modal-title" class="text-lg font-extrabold text-gray-900 mb-1">
+            <h3 id="qris-modal-title" class="text-lg font-extrabold text-gray-900 mb-0.5">
                 QRIS Yayasan LINTASAN
             </h3>
+            <p class="text-xs font-extrabold text-brand-green uppercase tracking-wide mb-2">
+                a.n. YAYASAN LINTAS SENYUM ANA
+            </p>
             <p class="text-xs text-gray-500 mb-4">
                 {{ db_trans('qris_desc', 'Scan kode QR di bawah ini menggunakan aplikasi e-wallet atau mobile banking Anda.', 'Scan the QR code below using your e-wallet or mobile banking app.') }}
             </p>
 
             <div class="bg-gray-50 border border-gray-200 rounded-xl p-3 inline-block mb-4">
-                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan LINTASAN" class="w-60 h-60 sm:w-64 sm:h-64 object-contain mx-auto rounded-lg">
+                <img src="/images/qris-lintasan.jpg" alt="QRIS Yayasan Lintas Senyum Ana" class="w-60 h-60 sm:w-64 sm:h-64 object-contain mx-auto rounded-lg">
             </div>
 
             <div class="flex items-center justify-center gap-2.5">
-                <a href="/images/qris-lintasan.jpg" download="QRIS-Yayasan-LINTASAN.jpg" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-brand-green hover:bg-brand-darkgreen text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-sm transition">
+                <a href="/images/qris-lintasan.jpg" download="QRIS-Yayasan-Lintas-Senyum-Ana.jpg" class="flex-1 inline-flex items-center justify-center gap-1.5 bg-brand-green hover:bg-brand-darkgreen text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-sm transition">
                     <i class="fas fa-download"></i>
                     <span>{{ db_trans('qris_download', 'Unduh QRIS', 'Download QRIS') }}</span>
                 </a>
